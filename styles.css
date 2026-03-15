@@ -1,0 +1,958 @@
+/*****************/
+/* Alexandru Pop */
+/*****************/
+
+html, body {
+	transition: background-color 0.5s;
+	height: 100%;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow-x: hidden;
+	margin: 0;
+}
+
+main {
+	flex: 1;
+}
+
+.pagecontent {
+	height: 100%;
+}
+
+.topImage {
+	position: relative;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+}
+
+.topImage img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.headline {
+	text-align: center;
+	font-size: 24px;
+	margin-top: 40px;
+	margin-bottom: 20px;
+	text-decoration: underline;
+}
+
+.textContent p {
+	font-size: 18px;
+	color: #333;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.textContent strong {
+	font-weight: bold;
+}
+
+/**********/
+/* Header */
+/**********/
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.05));
+	color: white;
+	padding: 15px 30px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1;
+	transition: background-color 0.3s ease;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+.headerContent {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	align-items: center;
+	position: relative;
+}
+
+header h1 {
+	font-size: 35px;
+	margin: 0;
+	font-weight: bold;
+	text-align: center;
+	flex-grow: 1;
+}
+
+#menuButton {
+	position: absolute;
+	left: 20px;
+	font-size: 35px;
+	cursor: pointer;
+	color: white;
+	transition: color 0.3s ease;
+}
+
+#menuButton:hover {
+	color: #f1f1f1;
+}
+
+header.scrolled {
+	background: rgba(0, 0, 0, 0.9);
+}
+
+/****************************/
+/* The side navigation menu */
+/****************************/
+.sidenav {
+	height: 100%;
+	width: 0;
+	position: fixed;
+	z-index: 2;
+	top: 0;
+	left: 0;
+	background-color: rgba(0, 0, 0, 0.75);
+	overflow-x: hidden;
+	padding-top: 60px;
+	transition: 0.5s;
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+}
+
+.sidenav a {
+	padding: 8px 8px 8px 20px;
+	text-decoration: none;
+	font-size: 40px;
+	color: rgba(255, 255, 255, 0.5);
+	display: block;
+	transition: 0.3s;
+}
+
+.sidenav a:hover {
+	color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+	position: absolute;
+	top: 0;
+	right: 25px;
+	font-size: 36px;
+	margin-left: 50px;
+}
+
+#main {
+	transition: margin-left 0.5s;
+}
+
+/**********/
+/* Footer */
+/**********/
+footer {
+	background-color: #111;
+	width: 100%;
+}
+
+.footerContainer {
+	width: 100%;
+	padding: 70px 30px 20px;
+}
+
+.socialIcons {
+	display: flex;
+	justify-content: center;
+}
+
+.socialIcons a {
+	text-decoration: none;
+	padding: 10px;
+	background-color: white;
+	margin: 10px;
+	border-radius: 50%;
+}
+
+.socialIcons a i {
+	font-size: 2em;
+	color: black;
+	opacity: 0.9;
+}
+
+.socialIcons a:hover {
+	background-color: #111;
+	transition: 0.5s;
+}
+
+.socialIcons a:hover i {
+	color: white;
+	transition: 0.5s;
+}
+
+.footerNav {
+	margin: 30px;
+}
+
+.footerNav ul {
+	display: flex;
+	justify-content: center;
+	list-style-type: none;
+}
+
+.footerNav ul li a {
+	color: white;
+	margin: 20px;
+	text-decoration: none;
+	font-size: 1.3em;
+	opacity: 0.7;
+	transition: 0.5s;
+}
+
+.footerNav ul li a:hover {
+	opacity: 1;
+}
+
+.footerBottom {
+	background-color: #000;
+	padding: 20px;
+	text-align: center;
+}
+
+.footerBottom p {
+	color: white;
+}
+
+.designer {
+	opacity: 0.7;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	font-weight: 400;
+	margin: 0px 5px;
+}
+
+@media (max-width: 700px) {
+	.footerNav ul {
+		flex-direction: column;
+	}
+	.footerNav ul li {
+		width: 100%;
+		text-align: center;
+		margin: 10px;
+	}
+	.socialIcons a {
+		padding: 8px;
+		margin: 4px;
+	}
+	.topImage {
+		height: 50%;
+	}
+	.textContent {
+		padding-top: 150px;
+	}
+}
+
+/****************/
+/* Kontakt Seite*/
+/****************/
+.kontakt h2 {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #333;
+}
+
+.map-container {
+  height: 500px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.kontaktBars {
+	margin-top: 50px;
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+	flex-wrap: wrap; /* Optional for responsiveness */
+}
+
+.contactColumn {
+	flex: 1; /* Equal width columns */
+	min-width: 200px; /* Prevents too small columns on narrow screens */
+	padding-left: 20px;
+	padding-top: 20px;
+	padding-right: 20px;
+}
+
+.contactColumn h2 {
+	font-size: 40px;
+}
+
+.contactColumn p {
+	font-size: 20px;
+	margin: 0 0 10px;
+	padding-left: 15px;
+}
+  
+  
+gmpx-store-locator {
+  width: 100%;
+  height: 100%;
+
+  /* These parameters customize the appearance of Locator Plus. See the documentation at
+     https://github.com/googlemaps/extended-component-library/blob/main/src/store_locator/README.md
+     for more information. */
+  --gmpx-color-surface: #fff;
+  --gmpx-color-on-surface: #212121;
+  --gmpx-color-on-surface-variant: #757575;
+  --gmpx-color-primary: #1967d2;
+  --gmpx-color-outline: #e0e0e0;
+  --gmpx-fixed-panel-width-row-layout: 28.5em;
+  --gmpx-fixed-panel-height-column-layout: 65%;
+  --gmpx-font-family-base: "Roboto", sans-serif;
+  --gmpx-font-family-headings: "Roboto", sans-serif;
+  --gmpx-font-size-base: 0.875rem;
+  --gmpx-hours-color-open: #188038;
+  --gmpx-hours-color-closed: #d50000;
+  --gmpx-rating-color: #ffb300;
+  --gmpx-rating-color-empty: #e0e0e0;
+}
+
+
+/********************/
+/* Autoankauf Seite */
+/********************/
+.kicon {
+	text-decoration: none;
+	padding: 5px;
+	border-radius: 50%;
+	font-size: 40px;
+}
+
+.ankauf-container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	max-width: 1200px;
+	margin: 40px auto;
+	padding: 20px;
+	gap: 30px;
+}
+
+.ankauf-info {
+	flex: 1;
+	min-width: 300px;
+	padding: 30px;
+	background-color: #f8f9fa;
+	border-radius: 10px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ankauf-info h2 {
+	color: #0066cc;
+	margin: 25px 0 15px;
+	font-size: 1.5em;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ankauf-info h2 i {
+	color: #0066cc;
+}
+
+.ankauf-info ul {
+	list-style: none;
+	padding: 0;
+	margin: 20px 0;
+}
+
+.ankauf-info li {
+	padding: 10px 0 10px 35px;
+	position: relative;
+	line-height: 1.6;
+}
+
+.ankauf-info li:before {
+	content: "•";
+	color: #0066cc;
+	font-size: 24px;
+	position: absolute;
+	left: 10px;
+	top: 5px;
+}
+
+.ankauf-formular {
+	flex: 1;
+	min-width: 300px;
+	padding: 30px;
+	background: white;
+	border-radius: 10px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.ankauf-formular h2 {
+	color: #333;
+	margin-bottom: 25px;
+	text-align: center;
+	font-size: 1.8em;
+}
+
+.ankauf-formular h3 {
+	color: #0066cc;
+	margin: 25px 0 15px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #eee;
+	font-size: 1.3em;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="month"],
+.form-group select,
+.form-group textarea {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 16px;
+    box-sizing: border-box;
+	transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+	border-color: #0066cc;
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.form-group textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+.form-group select {
+	appearance: none;
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+	background-repeat: no-repeat;
+	background-position: right 15px center;
+	background-size: 15px;
+}
+
+.erstzulassung-container {
+    display: flex;
+    justify-content: space-between; /* Abstand zwischen den Feldern */
+    gap: 10px; /* Abstand zwischen den Feldern */
+}
+
+.erstzulassung-container select,
+.erstzulassung-container input[type="number"] {
+    width: 48%; /* Beide Felder nehmen 48% der Breite ein */
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+.erstzulassung-container input[type="number"]:focus,
+.erstzulassung-container select:focus {
+    border-color: #0066cc;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+
+
+.checkbox {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 25px 0;
+}
+
+.checkbox input {
+	min-width: 20px;
+	height: 20px;
+}
+
+.checkbox label {
+	font-weight: normal;
+	margin-bottom: 0;
+}
+
+.submit-btn {
+	background-color: #0066cc;
+	color: white;
+	border: none;
+	padding: 15px;
+	font-size: 18px;
+	font-weight: 600;
+	border-radius: 6px;
+	cursor: pointer;
+	width: 100%;
+	transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+	background-color: #0055aa;
+}
+
+.fahrzeug-daten {
+	background: #f8f9fa;
+	padding: 25px;
+	border-radius: 8px;
+	margin: 30px 0;
+	line-height: 1.8;
+}
+
+.fahrzeug-daten p {
+	margin: 10px 0;
+}
+
+.back-btn {
+	display: inline-block;
+	padding: 12px 25px;
+	background-color: #0066cc;
+	color: white;
+	text-decoration: none;
+	border-radius: 6px;
+	transition: background-color 0.3s;
+	font-weight: 600;
+	margin-top: 20px;
+}
+
+.back-btn:hover {
+	background-color: #0055aa;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+	.ankauf-container {
+		flex-direction: column;
+		padding: 15px;
+	}
+
+	.ankauf-info,
+	.ankauf-formular {
+		width: 100%;
+		padding: 25px;
+	}
+}
+
+@media (max-width: 480px) {
+	.ankauf-formular {
+		padding: 20px;
+	}
+
+	.ankauf-formular h2 {
+		font-size: 1.5em;
+	}
+
+	.form-group input,
+	.form-group select,
+	.form-group textarea {
+		padding: 10px 12px;
+	}
+
+	.submit-btn {
+		padding: 12px;
+		font-size: 16px;
+	}
+}
+
+/**************************/
+/* Verwaltung Login Seite */
+/**************************/
+body.login-page, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.login-page .login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+}
+
+.login-page .login-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+}
+
+.login-page h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-page .input-group {
+    margin-bottom: 20px;
+}
+
+.login-page .input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.login-page .input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.login-page button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-page button:hover {
+    background-color: #0056b3;
+}
+
+.login-page .password-eye-button {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/*********************/
+/* Autobestand Seite */
+/*********************/
+/* Container für alle Fahrzeugkarten */
+.fahrzeugbestand-container {
+  padding: 2rem;
+  max-width: 90%;
+  margin: auto;
+}
+
+.fahrzeugbestand-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  margin-top: 60px;
+}
+
+/* Flexbox für Karten-Layout */
+.fahrzeugbestand-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Einzelne Fahrzeugkarte */
+.fahrzeugbestand-card {
+  width: 600px; /* Vergrößere die Breite der Karten */
+  min-height: 450px; /* Passe die Mindesthöhe an */
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Text direkt unter dem Bild */
+}
+
+/* Bilderbereich */
+.fahrzeugbestand-images {
+  position: relative;
+  height: 400px; /* Erhöhe die Höhe des Bildbereichs */
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+
+.fahrzeugbestand-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Sorgt dafür, dass das Bild den Bereich ausfüllt */
+}
+
+/* Wenn kein Bild verfügbar ist */
+.fahrzeugbestand-noimage {
+  padding: 1rem;
+  text-align: center;
+  color: #888;
+  font-style: italic;
+}
+
+/* Detailinformationen */
+.fahrzeugbestand-details {
+  padding: 1rem;
+  font-size: 1rem; /* Passe die Schriftgröße an */
+  text-align: center; /* Zentriere den Text */
+}
+
+.fahrzeugbestand-details h2 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem; /* Vergrößere die Überschrift */
+  color: #333;
+}
+
+.fahrzeugbestand-details p {
+  margin: 0.3rem 0;
+}
+
+/* Navigation für Bilder */
+.image-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  z-index: 2;
+  border-radius: 4px;
+}
+
+.prev-btn {
+  left: 10px;
+}
+
+.next-btn {
+  right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .fahrzeugbestand-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fahrzeugbestand-card {
+    width: 90%;
+  }
+}
+
+
+/********************/
+/* Verwaltung Seite */
+/********************/
+.verwaltung-container {
+    display: flex;
+    height: 100vh;
+}
+
+.button-panel {
+    width: 20%;
+    background-color: #f4f4f4;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.button-panel button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.button-panel button:hover {
+    background-color: #0056b3;
+}
+
+.button-panel {
+    width: 20%;
+    background-color: #f4f4f4;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    position: relative; /* Ermöglicht die Platzierung des Logout-Buttons */
+}
+
+.logout-btn {
+    position: absolute; /* Positioniere den Button absolut innerhalb der Button-Panel */
+    bottom: 20px; /* Abstand vom unteren Rand */
+    left: 50%; /* Zentriere den Button horizontal */
+    transform: translateX(-50%); /* Korrigiere die Zentrierung */
+    color: red;
+    text-decoration: none;
+    font-size: 16px;
+    border: 2px solid red;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+    text-align: center;
+    display: inline-block;
+    width: calc(100% - 40px); /* Passe die Breite an */
+}
+
+.logout-btn:hover {
+    background-color: red;
+    color: white;
+}
+
+.actionbutton-panel {
+    margin-top: 20px; /* Abstand nach oben */
+}
+
+.actionbutton-panel button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #28a745; /* Grüne Farbe für Action-Buttons */
+    color: white;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.actionbutton-panel button:hover {
+    background-color: #218838; /* Dunklere grüne Farbe beim Hover */
+}
+
+.content-panel {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.content-panel h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #007BFF;
+    color: white;
+}
+
+
+
+/************************/
+/* Verkaufvertrag Seite */
+/************************/
+.search-bar {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#contract-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#contract-form label {
+    font-weight: bold;
+}
+
+#contract-form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#contract-form button {
+    padding: 10px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#contract-form button:hover {
+    background-color: #0056b3;
+}
+
+/*************************/
+/* Kaufvertrag Erstellen */
+/*************************/
+#purchase-contract-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#purchase-contract-form label {
+    font-weight: bold;
+}
+
+#purchase-contract-form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#purchase-contract-form button {
+    padding: 10px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#purchase-contract-form button:hover {
+    background-color: #0056b3;
+}

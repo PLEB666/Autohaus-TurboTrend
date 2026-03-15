@@ -1,0 +1,116 @@
+<!-- Alexandru Pop -->
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <!-- Meta-Informationen für die Webseite -->
+  <meta charset="utf-8" />
+  <title>Autohaus TurboTrend</title>
+  
+  <!-- Verlinkung der CSS-Datei für das Styling -->
+  <link rel="stylesheet" href="./styles.css" type="text/css" />
+  
+  <!-- Einbindung von Font Awesome für Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <div class="headerContent">
+            <!-- Hauptüberschrift der Webseite -->
+            <h1>Autohaus TurboTrend</h1>
+            
+            <!-- Menü-Button für die Navigation -->
+            <span id="menuButton" style="font-size:35px;cursor:pointer" onclick="openNav()">&#9776; Menu </span>
+        </div>
+    </header>
+    
+    <div class="pagecontent">
+        <div class="topImage">
+            <!-- Bild des Autohauses -->
+            <img src="./pictures/autohaus.webp" alt="Autohaus Image" />
+        </div>
+        
+        <!-- Seitennavigation -->
+        <div id="mySidenav" class="sidenav">
+            <!-- Schließen-Button für die Navigation -->
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            
+            <!-- Navigationslinks -->
+            <a href="./autohaustb.html">Home</a>
+            <a href="./fahrzeugbestand.php">Fahrzeugbestand</a>
+            <a href="./autoankauf.php">Autoankauf</a>
+            <a href="./kontakt.html">Kontakt</a>
+            <a href="./verwaltungLogin.php">Verwaltung</a>
+        </div>
+    </div>  
+
+    <!-- Hauptinhalt der Seite -->
+    <div id="main">
+        <div class="textContent">
+            <!-- Begrüßungstext -->
+            <p>Willkommen im <strong>Autohaus TurboTrend</strong></p>
+            <p>Bei <strong>Autohaus TurboTrend</strong> bieten wir Ihnen eine große Auswahl an Neuwagen und hochwertigen Gebrauchtwagen. Unser Ziel ist es, Ihnen nicht nur ein Fahrzeug zu verkaufen, sondern Sie umfassend zu beraten und Ihnen den besten Service zu bieten.</p>
+            <p>Egal, ob Sie ein Familienauto, einen sportlichen Wagen oder ein praktisches Stadtfahrzeug suchen – bei uns finden Sie das passende Auto. Vertrauen Sie auf unsere Erfahrung und lassen Sie sich von unserem freundlichen Team individuell beraten.</p>
+            <p><strong>Autohaus TurboTrend</strong> – Qualität und Service, auf die Sie sich verlassen können.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footerContainer">
+            <!-- Soziale Medien Icons -->
+            <div class="socialIcons">
+                <a href="https://www.facebook.com/gewerbeschule.loerrach/"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/gewerbeschuleloerrach?igsh=aGQyYnE5aXVxMXMw"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://x.com/GWS_zwitschert"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://www.youtube.com/@gwslorrach611"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            
+            <!-- Footer-Navigation -->
+            <div class="footerNav">
+                <ul>
+                    <li><a href="./autohaustb.html">Home</a></li>
+                    <li><a href="./fahrzeugbestand.php">Fahrzeugbestand</a></li>
+                    <li><a href="./autoankauf.php">Autoankauf</a></li>
+                    <li><a href="./kontakt.html">Kontakt</a></li>
+                    <li><a href="./verwaltungLogin.php">Verwaltung</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Copyright-Hinweis -->
+        <div class="footerBottom">
+            <p>&#169; 2025 Autohaus TurboTrend. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+</body>
+</html>
+
+<script>
+    // Öffnet die Seitenleiste und passt die Seite an
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "345px";
+      document.getElementById("main").style.marginLeft = "380px";
+      document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+      document.getElementById("menuButton").style.display = "none"; // Versteckt den Menü-Button
+    }
+
+    // Schließt die Seitenleiste und setzt die Seite zurück
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+      document.getElementById("main").style.marginLeft = "0";
+      document.body.style.backgroundColor = "white";
+      document.getElementById("menuButton").style.display = "block"; // Zeigt den Menü-Button wieder an
+    }
+    
+    // Ändert die Transparenz des Headers beim Scrollen
+    window.onscroll = function() {
+      let header = document.querySelector("header");
+      if (window.scrollY > 50) { // Fügt die Klasse 'scrolled' hinzu, wenn mehr als 50px gescrollt wurde
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    };
+</script>

@@ -1,0 +1,174 @@
+<!-- Alexandru Pop -->
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <!-- Meta-Informationen -->
+  <meta charset="utf-8" />
+  <title>Autohaus TurboTrend</title>
+  
+  <!-- Verlinkung von CSS-Dateien -->
+  <link rel="stylesheet" href="./styles.css" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+<header>
+  <!-- Header-Bereich mit Titel und Menü-Button -->
+    <div class="headerContent">
+        <h1>Autohaus TurboTrend</h1>
+        <!-- Menü-Button für die Navigation -->
+        <span id="menuButton" style="font-size:35px;cursor:pointer" onclick="openNav()">&#9776; Menu </span>
+    </div>
+</header>
+    
+    <!-- Seiten-Navigation -->
+    <div id="mySidenav" class="sidenav">
+        <!-- Schließen-Button für die Navigation -->
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <!-- Navigationslinks -->
+        <a href="./autohaustb.html">Home</a>
+        <a href="./fahrzeugbestand.php">Fahrzeugbestand</a>
+        <a href="./autoankauf.php">Autoankauf</a>
+        <a href="./kontakt.html">Kontakt</a>
+        <a href="./verwaltungLogin.php">Verwaltung</a>
+    </div>
+
+    <!-- Hauptinhalt der Seite -->
+    <div id="main">	
+        <!-- Kontaktinformationen in drei Spalten -->
+        <div class="kontaktBars">
+            <div class="contactColumn">
+            <h2><span class="kicon"><i class="fa-solid fa-clock"></i></span> Öffnungszeiten</h2>
+            <p>Montag-Freitag 8:00 bis 18:00</p>
+            <p>Samstag 8:00 bis 17:00</p>
+            </div>
+        
+            <div class="contactColumn">
+            <h2><span class="kicon"><i class="fa-solid fa-phone"></i></span> Telefon</h2>
+            <p>07621 429100</p>
+            </div>
+        
+            <div class="contactColumn">
+            <h2><span class="kicon"><i class="fa-solid fa-envelope"></i></span> E-Mail</h2>
+            <p><a href="mailto:info@gws-loerrach.de">info@gws-loerrach.de</a></p>
+            </div>
+        </div>
+        
+    <!-- Standortinformationen mit Google Maps -->
+    <div class="contactColumn">
+      <h2><span class="kicon"><i class="fa-solid fa-location-dot"></i></span> Besuchen Sie uns</h2>
+      <div class="map-container">
+        <!-- Google Maps API-Komponenten -->
+        <gmpx-api-loader key="" solution-channel="GMP_QB_locatorplus_v11_c"></gmpx-api-loader>
+        <gmpx-store-locator map-id="DEMO_MAP_ID"></gmpx-store-locator>
+      </div>
+      </div>
+  </div>
+      
+    <!-- Footer-Bereich -->
+    <footer>
+    <div class="footerContainer">
+        <!-- Soziale Medien Links -->
+        <div class="socialIcons">
+            <a href="https://www.facebook.com/gewerbeschule.loerrach/"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/gewerbeschuleloerrach?igsh=aGQyYnE5aXVxMXMw"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/GWS_zwitschert"><i class="fa-brands fa-twitter"></i></a>
+            <a href="https://www.youtube.com/@gwslorrach611"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <!-- Footer-Navigation -->
+        <div class="footerNav">
+            <ul>
+                <li><a href="./autohaustb.html">Home</a></li>
+                <li><a href="./fahrzeugbestand.php">Fahrzeugbestand</a></li>
+                <li><a href="./autoankauf.php">Autoankauf</a></li>
+                <li><a href="./kontakt.html">Kontakt</a></li>
+                <li><a href="./verwaltungLogin.php">Verwaltung</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footerBottom">
+        <!-- Copyright-Hinweis -->
+        <p>&#169; 2025 Autohaus TurboTrend. All Rights Reserved.</p>
+    </div>
+    </footer>
+    
+<!-- Google Maps Konfiguration und Skript -->
+<script>
+    const CONFIGURATION = {
+      "locations": [
+        {
+          "title": "Gewerbeschule Lörrach",
+          "address1": "Gretherstraße 50",
+          "address2": "79539 Lörrach, Germany",
+          "coords": {
+            "lat": 47.620272780184415,
+            "lng": 7.660871393254096
+          },
+          "placeId": "ChIJncOB7Y6wkUcRk8kEp-1q7dM"
+        }
+      ],
+      "mapOptions": {
+        "center": {
+          "lat": 47.620272780184415,
+          "lng": 7.660871393254096
+        },
+        "fullscreenControl": true,
+        "mapTypeControl": false,
+        "streetViewControl": false,
+        "zoom": 14,
+        "zoomControl": true,
+        "maxZoom": 17,
+        "mapId": ""
+      },
+      "mapsApiKey": "",
+      "capabilities": {
+        "input": false,
+        "autocomplete": false,
+        "directions": false,
+        "distanceMatrix": false,
+        "details": false,
+        "actions": false
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await customElements.whenDefined('gmpx-store-locator');
+      const locator = document.querySelector('gmpx-store-locator');
+      locator.configureFromQuickBuilder(CONFIGURATION);
+    });
+</script>
+
+<!-- Google Maps Erweiterte Komponenten -->
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/@googlemaps/extended-component-library/0.6.11/index.min.js"></script>
+
+<!-- Navigation und Scroll-Verhalten -->
+<script>
+    function openNav() {
+        // Öffnet die Seiten-Navigation
+        document.getElementById("mySidenav").style.width = "345px";
+        document.getElementById("main").style.marginLeft = "350px";
+        document.body.style.backgroundColor = "rgba(0,0,0,0.4)";
+        document.getElementById("menuButton").style.display = "none";
+    }
+
+    function closeNav() {
+        // Schließt die Seiten-Navigation
+        document.getElementById("mySidenav").style.width = "0";
+        document.getElementById("main").style.marginLeft = "0";
+        document.body.style.backgroundColor = "white";
+        document.getElementById("menuButton").style.display = "block";
+    }
+
+    window.onscroll = function () {
+        // Ändert das Header-Design beim Scrollen
+        let header = document.querySelector("header");
+        if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+        } else {
+        header.classList.remove("scrolled");
+        }
+    };
+</script>
+</body>
+</html>
